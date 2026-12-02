@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронь — Бронирование</title>
+  <link rel="stylesheet" href="/booking.css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="nav-left">
+      <a href="/mane-html/mane.html" class="nav-link">← На главную</a>
+    </div>
+    <div class="nav-right">
+      <a href="/profile.html/profile.html" class="nav-link">Профиль</a>
+      <a href="/booking.html/booking.html" class="nav-btn">Забронировать</a>
+      <a href="/reviews.html/reviews.html" class="nav-link">Отзывы</a>
+      <div class="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <div class="auth-required hidden" id="authRequiredBlock">
+        <h2>Нужен аккаунт</h2>
+        <p>Чтобы забронировать столик, пожалуйста, войдите или зарегистрируйтесь.</p>
+        <a href="/profile.html/profile.html" class="btn-primary">Войти / Регистрация</a>
+      </div>
+
+      <div id="mainBookingBlock" class="hidden">
+        <h1 class="page-title">Новое бронирование</h1>
+        <p class="page-subtitle" id="pageSubtitle">Выберите ресторан, дату и время</p>
+
+        <div class="restaurants-section">
+          <h2>Наши рестораны</h2>
+          <div class="restaurants-grid" id="restaurantsGrid"></div>
+        </div>
+
+        <div class="booking-form-wrap">
+          <h2>Детали брони</h2>
+          
+          <div class="alert" id="formAlert"></div>
+
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="restaurantSelect">Ресторан</label>
+                <select id="restaurantSelect" required>
+                  <option value="">— Выберите ресторан —</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dateInput">Дата</label>
+                <input type="date" id="dateInput" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="timeSelect">Время</label>
+                <select id="timeSelect" required>
+                  <option value="">— Время —</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:00">19:00</option>
+                  <option value="20:00">20:00</option>
+                  <option value="21:00">21:00</option>
+                  <option value="22:00">22:00</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="guestsSelect">Гостей</label>
+                <select id="guestsSelect" required>
+                  <option value="Столик на 2 персоны">2 персоны</option>
+                  <option value="Столик на 3 персоны">3 персоны</option>
+                  <option value="Столик на 4 персоны">4 персоны</option>
+                  <option value="Столик на 5 персон">5 персон</option>
+                  <option value="Столик на 6 персон">6 персон</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Выберите столик</label>
+              <div class="table-map" id="tableMap"></div>
+              <div class="table-legend">
+                <span class="legend-item"><span class="legend-dot free"></span> Свободен</span>
+                <span class="legend-item"><span class="legend-dot busy"></span> Занят</span>
+                <span class="legend-item"><span class="legend-dot selected"></span> Выбран</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Пожелания</label>
+              <div class="wish-list">
+                <label class="wish-item">
+                  <input type="checkbox" name="wish" value="У окна">
+                  <span class="wish-check"></span>
+                  <span class="wish-text">У окна</span>
+                </label>
+                <label class="wish-item">
+                  <input type="checkbox" name="wish" value="На веранде">
+                  <span class="wish-check"></span>
+                  <span class="wish-text">На веранде</span>
+                </label>
+                <label class="wish-item">
+                  <input type="checkbox" name="wish" value="В тихом зале">
+                  <span class="wish-check"></span>
+                  <span class="wish-text">В тихом зале</span>
+                </label>
+                <label class="wish-item">
+                  <input type="checkbox" name="wish" value="Подальше от входа">
+                  <span class="wish-check"></span>
+                  <span class="wish-text">Подальше от входа</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Подтвердить бронирование</button>
+          </form>
+        </div>
+
+        <div class="to-profile">
+          <a href="/profile.html/profile.html">Перейти в профиль →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Бронь<span></span></div>
+        <p class="footer-desc">Бронируйте лучшие столики города за пару секунд. Без звонков и ожидания.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Ресторанам</h4>
+        <a href="#">Разместить заведение</a>
+        <a href="#">Партнёрам</a>
+        <a href="#">API для сайтов</a>
+      </div>
+      <div class="footer-col">
+        <h4>Гостям</h4>
+        <a href="index.html">Как забронировать</a>
+        <a href="#">Правила отмены</a>
+        <a href="/support.html/support.html">Поддержка</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+78001234567">+7 (800) 123-45-67</a>
+        <a href="mailto:hello@stol.i">hello@stol.i</a>
+        <a href="#">Москва, ул. Примерная, 1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/booking.js/book.js"></script>
+</body>
+</html>

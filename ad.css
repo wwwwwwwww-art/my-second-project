@@ -1,0 +1,575 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    body {
+      background-color: #1a120f;
+      color: #f5ede4;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 20% 20%, #2e1f18 0%, #1a120f 60%);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(20, 14, 11, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #3a2c24;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-link {
+      color: #c9beb4;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-btn {
+      color: #1a120f;
+      background: #c49a6c;
+      text-decoration: none;
+      border-radius: 30px;
+      padding: 0.5rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #dbb88e;
+      transform: translateY(-1px);
+    }
+
+    .burger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #c9beb4;
+    }
+
+    main {
+      flex: 1;
+      padding: 3rem 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .page-subtitle {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      color: #a8978c;
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+    }
+
+    .auth-required {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: rgba(43, 30, 23, 0.7);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(196, 154, 108, 0.25);
+      border-radius: 36px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .auth-required h2 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .auth-required p {
+      font-family: system-ui, sans-serif;
+      color: #a8978c;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .auth-required input {
+      font-family: system-ui, sans-serif;
+      background: rgba(26, 18, 15, 0.6);
+      border: 1px solid #3a2c24;
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.95rem;
+      color: #f5ede4;
+      outline: none;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .auth-required input:focus {
+      border-color: #c49a6c;
+    }
+
+    .btn-primary {
+      font-family: system-ui, sans-serif;
+      display: inline-block;
+      background: #c49a6c;
+      color: #1a120f;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #dbb88e;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .admin-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #3a2c24;
+      padding-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab {
+      font-family: system-ui, sans-serif;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      color: #6b5a4e;
+      cursor: pointer;
+      padding-bottom: 0.5rem;
+      position: relative;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+
+    .admin-tab.active {
+      color: #f5ede4;
+    }
+
+    .admin-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.9rem;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #c49a6c;
+    }
+
+    .admin-section {
+      background: rgba(43, 30, 23, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid #3a2c24;
+      border-radius: 28px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .admin-section h2 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .admin-section h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #c49a6c;
+      border-radius: 50%;
+    }
+
+    .empty-state {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #8a7568;
+      font-size: 0.9rem;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.8rem 0.6rem;
+      color: #a8978c;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #3a2c24;
+    }
+
+    .data-table td {
+      padding: 0.8rem 0.6rem;
+      border-bottom: 1px solid #2b1e17;
+      color: #c9beb4;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: rgba(196, 154, 108, 0.03);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    .badge.active {
+      background: rgba(107, 138, 94, 0.15);
+      color: #b8d4a8;
+      border: 1px solid rgba(107, 138, 94, 0.3);
+    }
+
+    .badge.cancelled {
+      background: rgba(138, 94, 94, 0.15);
+      color: #d4a8a8;
+      border: 1px solid rgba(138, 94, 94, 0.3);
+      text-decoration: line-through;
+    }
+
+    .badge.new {
+      background: rgba(196, 154, 108, 0.15);
+      color: #e0c8a8;
+      border: 1px solid rgba(196, 154, 108, 0.3);
+    }
+
+    .stars {
+      color: #f5b342;
+      letter-spacing: 1px;
+    }
+
+    .btn-logout {
+      font-family: system-ui, sans-serif;
+      background: transparent;
+      border: 1px solid #c49a6c;
+      color: #c49a6c;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-logout:hover {
+      background: #c49a6c;
+      color: #1a120f;
+    }
+
+    .footer {
+      background-color: #130c09;
+      padding: 3.5rem 3rem 2rem;
+      border-top: 1px solid #3a2c24;
+      font-family: system-ui, sans-serif;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .footer-brand {
+      max-width: 260px;
+    }
+
+    .footer-logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #f5ede4;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-logo span {
+      color: #c49a6c;
+      font-weight: 400;
+    }
+
+    .footer-desc {
+      color: #8a7568;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      color: #f5ede4;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #8a7568;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: #c49a6c;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.8rem;
+      border-top: 1px solid #2b1e17;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #6b5a4e;
+      font-size: 0.75rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+      .header { padding: 1rem 1.5rem; }
+      .nav-left { display: none; }
+      .page-title { font-size: 2rem; }
+      .admin-section { padding: 1.2rem; }
+      .footer { padding: 2rem 1.5rem 1.5rem; }
+    }
+    .badge.pending {
+  background: rgba(196, 154, 108, 0.15);
+  color: #e0c8a8;
+  border: 1px solid rgba(196, 154, 108, 0.3);
+}
+
+.btn-confirm-booking {
+  font-family: system-ui, sans-serif;
+  background: #6b8a5e;
+  color: #1a120f;
+  border: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn-confirm-booking:hover {
+  background: #8aa87a;
+  transform: translateY(-1px);
+}
+
+.btn-confirm-booking:disabled {
+  background: #3a2c24;
+  color: #6b5a4e;
+  cursor: not-allowed;
+}
+
+.btn-cancel-booking {
+  font-family: system-ui, sans-serif;
+  background: transparent;
+  color: #d4a8a8;
+  border: 1px solid #8a5e5e;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+  margin-left: 0.4rem;
+}
+
+.btn-cancel-booking:hover {
+  background: rgba(138, 94, 94, 0.2);
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.admin-reply-btn {
+  font-family: system-ui, sans-serif;
+  background: transparent;
+  border: 1px solid #c49a6c;
+  color: #c49a6c;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.admin-reply-btn:hover {
+  background: #c49a6c;
+  color: #1a120f;
+}
+
+.admin-reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  min-width: 220px;
+}
+
+.admin-reply-form textarea {
+  font-family: system-ui, sans-serif;
+  background: rgba(26, 18, 15, 0.6);
+  border: 1px solid #3a2c24;
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8rem;
+  color: #f5ede4;
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.admin-reply-form textarea:focus {
+  border-color: #c49a6c;
+}
+
+.admin-reply-form-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.admin-reply-save {
+  font-family: system-ui, sans-serif;
+  background: #6b8a5e;
+  color: #1a120f;
+  border: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-reply-save:hover {
+  background: #8aa87a;
+}
+
+.admin-reply-cancel {
+  font-family: system-ui, sans-serif;
+  background: transparent;
+  border: 1px solid #4a3629;
+  color: #8a7568;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.admin-reply-cancel:hover {
+  background: rgba(74, 54, 41, 0.4);
+}
+
+.admin-reply-text {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #c9beb4;
+  background: rgba(107, 138, 94, 0.1);
+  border-left: 2px solid #6b8a5e;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  margin-top: 0.4rem;
+  max-width: 240px;
+  line-height: 1.4;
+}
+
+.admin-reply-label {
+  font-size: 0.7rem;
+  color: #6b5a4e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2rem;
+}
+/* Ссылка на админ-панель */

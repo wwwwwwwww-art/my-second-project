@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронь — забронируйте идеальный вечер</title>
+ <link rel = "stylesheet" href="/mane-css/mane.css">
+
+</head>
+<body>
+
+
+  <header class="header">
+    <div class="nav-left">
+     <a href="/profile.html/profile.html" class="profile" style="text-decoration:none;">
+  <div class="profile-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+  </div>
+  <span>Профиль</span>
+</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="nav-link">Главная</a>
+      <a href="/booking.html/booking.html" class="nav-btn">Забронировать</a>
+      <a href="/reviews.html/reviews.html" class="nav-link">Отзывы</a>
+      <div class="burger" id="burgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Забронируйте<br>Свой идеальный<br>вечер</h1>
+      <div class="quote-box">
+        «Там, где еда — искусство, а гости — желанны»
+      </div>
+    </div>
+  </section>
+
+  <section class="occasions-section">
+    <div class="occasions-container">
+      <div class="occasion-item">
+        <img src="/img/aae682f0181256fca423e2c814f8d9c5-fotor-bg-remover-20261116124828 1.png" alt="Для легкости" class="occasion-img">
+        <div class="occasion-text">Для легкого<br>свидания</div>
+      </div>
+      <div class="occasion-item">
+        <img src="/img/image-no-bg-20261116-125153_2026-11-16_12-51-53 1.png" alt="Для романтики" class="occasion-img">
+        <div class="occasion-text">Для романтического<br>вечера</div>
+      </div>
+      <div class="occasion-item">
+        <img src="/img/image-no-bg-20261116-125259_2026-11-16_12-52-59 1.png" alt="Для друзей" class="occasion-img">
+        <div class="occasion-text">Для встречи<br>с друзьями</div>
+      </div>
+    </div>
+  </section>
+
+<section class="booking-section">
+  <div class="booking-container">
+    
+    <div class="hero-booking-block">
+      <h2 class="section-heading">Ваш вечер начинается здесь</h2>
+      <p class="section-subheading">Выберите ресторан и свободное время — мы позаботимся об остальном.</p>
+      
+      <div class="booking-visual-row">
+        <div class="booking-img-card">
+          <img src="/img/1f9c1a9f38178b12c83d5b39c282f66c.jpg" alt="Столик у окна">
+          <div class="img-overlay"></div>
+          <span class="img-caption">Атмосфера</span>
+        </div>
+        <div class="booking-img-card">
+          <img src="/img/012ba0aeb26eb7c101f011be40065267.jpg" alt="Бокалы">
+          <div class="img-overlay"></div>
+          <span class="img-caption">Напитки</span>
+        </div>
+        <div class="booking-img-card">
+          <img src="/img/228d2b7c3f04a9b49d57083395a9c9fc.jpg" alt="Сервировка">
+          <div class="img-overlay"></div>
+          <span class="img-caption">Сервировка</span>
+        </div>
+      </div>
+
+      <div class="booking-cta-wrap">
+       <a href="/booking.html/booking.html" class="booking-cta-btn" id="scrollToRestaurantsBtn">Перейти к выбору столика</a>
+      </div>
+    </div>
+
+    <div class="restaurants-grid" id="restaurantsGrid"></div>
+  </div>
+</section>
+
+
+
+<section class="guest-letter-section" id="guest-letter">
+    <div class="guest-letter-heading">
+        <span class="guest-letter-label">A LITTLE NOTE FOR YOU</span>
+        <h2>Иногда лучший вечер<br>начинается с мелочей.</h2>
+        <p>У нас есть кое-что для тебя.</p>
+    </div>
+
+    <div class="letter-scene">
+        <div class="letter-envelope">
+            <div class="letter-paper">
+                <span class="letter-small">DEAR GUEST</span>
+
+                <h3>Дорогой гость,</h3>
+
+                <p>
+                    Иногда нужно просто остановиться,
+                    выбрать красивое место, заказать любимое блюдо
+                    и позволить вечеру стать особенным.
+                </p>
+
+                <p>
+                    Не торопись. Наслаждайся моментом,
+                    разговорами и вкусом каждого мгновения.
+                </p>
+
+                <span class="letter-signature">
+                    С теплом,<br>
+                    <strong>твой ресторан.</strong>
+                </span>
+            </div>
+
+            <div class="envelope-back"></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-seal">
+                <span>✦</span>
+            </div>
+        </div>
+
+        <p class="letter-hint">Наведите курсор, чтобы открыть письмо</p>
+    </div>
+</section>
+
+  <div class="toast" id="toast"></div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Бронь<span></span></div>
+      <p class="footer-desc">Бронируйте лучшие столики города за пару секунд. Без звонков и ожидания.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Ресторанам</h4>
+      <a href="#">Разместить заведение</a>
+      <a href="#">Партнёрам</a>
+      <a href="#">API для сайтов</a>
+    </div>
+    <div class="footer-col">
+      <h4>Гостям</h4>
+      <a href="#">Как забронировать</a>
+      <a href="#">Правила отмены</a>
+      <a href="/support.html/support.html">Поддержка</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="tel:+78001234567">+7 (800) 123-45-67</a>
+      <a href="mailto:hello@stol.i">hello@stol.i</a>
+      <a href="#">Москва, ул. Примерная, 1</a>
+    </div>
+  </div>
+</footer>
+  <script src="/mane.js/mane.js">
+  </script>
+</body>
+</html>

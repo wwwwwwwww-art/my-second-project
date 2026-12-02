@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронь — Админ-панель</title>
+ <link rel = "stylesheet" href="/admin.css/ad.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="nav-left">
+      <a href="/mane-html/mane.html" class="nav-link">← На главную</a>
+    </div>
+    <div class="nav-right">
+      <a href="/profile.html/profile.html" class="nav-link">Профиль</a>
+      <a href="/booking.html/booking.html" class="nav-btn">Забронировать</a>
+      <div class="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <div class="auth-required" id="loginBlock">
+        <h2>Админ-панель</h2>
+        <p>Введите пароль для доступа к данным</p>
+        <input type="password" id="adminPass" placeholder="Пароль (admin123)">
+        <div class="alert" id="loginAlert"></div>
+        <button class="btn-primary" id="loginBtn">Войти</button>
+      </div>
+
+      <div class="hidden" id="adminBlock">
+        <h1 class="page-title">Админ-панель</h1>
+        <p class="page-subtitle">Все данные сайта в одном месте</p>
+
+        <button class="btn-logout" id="logoutAdmin">Выйти из админки</button>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="users">Пользователи</button>
+          <button class="admin-tab" data-tab="bookings">Бронирования</button>
+          <button class="admin-tab" data-tab="reviews">Отзывы</button>
+        </div>
+
+        <div class="admin-section" id="section-users">
+          <h2>Пользователи</h2>
+          <div class="table-wrap">
+            <table class="data-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Имя</th>
+                  <th>Email</th>
+                  <th>Брони</th>
+                  <th>Отзывы</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="usersEmpty">Пользователей пока нет.</div>
+        </div>
+
+        <div class="admin-section hidden" id="section-bookings">
+  <h2>Бронирования</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Пользователь</th>
+          <th>Ресторан</th>
+          <th>Дата</th>
+          <th>Время</th>
+          <th>Гостей</th>
+          <th>Столик</th>
+          <th>Пожелания</th>
+          <th>Статус</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody id="bookingsTbody"></tbody>
+    </table>
+  </div>
+  <div class="empty-state hidden" id="bookingsEmpty">Бронирований пока нет.</div>
+</div>
+
+       <div class="admin-section hidden" id="section-reviews">
+  <h2>Отзывы</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Автор</th>
+          <th>Ресторан</th>
+          <th>Оценка</th>
+          <th>Текст</th>
+          <th>Дата</th>
+          <th>Ответ админа</th>
+        </tr>
+      </thead>
+      <tbody id="reviewsTbody"></tbody>
+    </table>
+  </div>
+  <div class="empty-state hidden" id="reviewsEmpty">Отзывов пока нет.</div>
+</div>
+
+        <div class="admin-section hidden" id="section-tickets">
+          <h2>Заявки в поддержку</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Имя</th>
+                  <th>Email</th>
+                  <th>Тема</th>
+                  <th>Сообщение</th>
+                  <th>Дата</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTbody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="ticketsEmpty">Заявок пока нет.</div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Бронь<span></span></div>
+        <p class="footer-desc">Бронируйте лучшие столики города за пару секунд. Без звонков и ожидания.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Ресторанам</h4>
+        <a href="#">Разместить заведение</a>
+        <a href="#">Партнёрам</a>
+        <a href="#">API для сайтов</a>
+      </div>
+      <div class="footer-col">
+        <h4>Гостям</h4>
+        <a href="/reviews.html/reviews.html">Отзывы</a>
+        <a href="support.html">Поддержка</a>
+        <a href="#">Правила отмены</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+78001234567">+7 (800) 123-45-67</a>
+        <a href="mailto:hello@stol.i">hello@stol.i</a>
+        <a href="#">Москва, ул. Примерная, 1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/admin.js/ad.js">
+  </script>
+</body>
+</html>

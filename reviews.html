@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронь — Отзывы</title>
+  <link rel = "stylesheet" href="/reviews.css/reviews.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="nav-left">
+      <a href="/mane-html/mane.html" class="nav-link">← На главную</a>
+    </div>
+    <div class="nav-right">
+      <a href="/mane-html/mane.html" class="nav-link">Главная</a>
+      <a href="/profile.html/profile.html" class="nav-link">Профиль</a>
+      <a href="/booking.html/booking.html" class="nav-btn">Забронировать</a>
+      <div class="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+      <div class="auth-required hidden" id="authRequiredBlock">
+        <h2>Нужен аккаунт</h2>
+        <p>Чтобы оставлять отзывы, пожалуйста, войдите или зарегистрируйтесь.</p>
+        <a href="/profile.html/profile.html" class="btn-primary">Войти / Регистрация</a>
+      </div>
+
+      <div id="mainReviewsBlock" class="hidden">
+        <h1 class="page-title">Отзывы</h1>
+        <p class="page-subtitle">Мнения гостей о ресторанах</p>
+
+        <div class="review-form-wrap">
+          <h2>Оставить отзыв</h2>
+          
+          <div class="alert" id="formAlert"></div>
+
+          <form id="reviewForm">
+            <div class="form-group">
+              <label for="restaurantSelect">Ресторан</label>
+              <select id="restaurantSelect" required>
+                <option value="">— Выберите ресторан —</option>
+                <option value="Терраса">Терраса (Итальянская)</option>
+                <option value="Мидзу">Мидзу (Азиатская)</option>
+                <option value="Усадьба">Усадьба (Русская)</option>
+                <option value="Генацвале">Генацвале (Грузинская)</option>
+                <option value="Остерия">Остерия (Итальянская)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Оценка</label>
+              <div class="stars-input" id="starsInput">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reviewText">Ваш отзыв</label>
+              <textarea id="reviewText" placeholder="Расскажите, как всё прошло..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Опубликовать отзыв</button>
+          </form>
+        </div>
+
+        <div class="reviews-list-wrap">
+          <h2>Отзывы гостей</h2>
+          
+          <div class="reviews-tabs">
+            <button class="reviews-tab active" id="tabAll">Все отзывы</button>
+            <button class="reviews-tab" id="tabMine">Мои отзывы</button>
+          </div>
+
+          <div id="reviewsList"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Бронь<span></span></div>
+        <p class="footer-desc">Бронируйте лучшие столики города за пару секунд. Без звонков и ожидания.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Ресторанам</h4>
+        <a href="#">Разместить заведение</a>
+        <a href="#">Партнёрам</a>
+        <a href="#">API для сайтов</a>
+      </div>
+      <div class="footer-col">
+        <h4>Гостям</h4>
+        <a href="index.html">Как забронировать</a>
+        <a href="#">Правила отмены</a>
+        <a href="/support.html/support.html">Поддержка</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+78001234567">+7 (800) 123-45-67</a>
+        <a href="mailto:hello@stol.i">hello@stol.i</a>
+        <a href="#">Москва, ул. Примерная, 1</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+    </div>
+  </footer>
+
+  <script src="/reviews.js/reviews.js">
+  </script>
+</body>
+</html>
