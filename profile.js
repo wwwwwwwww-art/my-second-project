@@ -195,7 +195,7 @@
           bookingsList.innerHTML = `
             <div class="empty-state">
               У вас пока нет бронирований.<br>
-              <a href="index.html#restaurantsGrid">Найти столик →</a>
+              <a href="booking.html">Найти столик →</a>
             </div>
           `;
         } else {
