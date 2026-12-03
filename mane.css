@@ -111,7 +111,7 @@
       flex-direction: column;
       justify-content: center;
       padding: 8rem 4rem 4rem;
-      background: url('/img/top-view-delicious-thanksgiving-meal\ 1.png') center/cover no-repeat;
+      background: url('top-view-delicious-thanksgiving-meal\ 1.png') center/cover no-repeat;
     }
 
     .hero::before {
